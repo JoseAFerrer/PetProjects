@@ -1,12 +1,21 @@
+using System.Reflection;
 using CharacterSheets.Infrastructure;
-using CharacterSheets.Services;
+using CharacterSheets.Models;
+using Infrastructure.RavenDb;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+
+// Add config classes to the container.
+builder.AddConfigurationFromSettings();
 builder.Services.AddCustomServices();
+
+// Add services to the container.
+await builder.Services.AddRavenDb(builder.Configuration, true, null, !builder.Environment.IsDevelopment(), [Assembly.GetAssembly(typeof(Character))]);
+
 
 var app = builder.Build();
 
