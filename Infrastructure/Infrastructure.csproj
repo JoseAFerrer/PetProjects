@@ -15,6 +15,7 @@
       <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
       <PackageReference Include="RavenDB.Client" Version="7.1.1" />
       <PackageReference Include="RavenMigrations" Version="6.0.2" />
+      <PackageReference Include="SmartAppsettings" Version="1.0.2-alpha" />
     </ItemGroup>
 
 </Project>

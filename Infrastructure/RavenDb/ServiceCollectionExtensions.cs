@@ -1,7 +1,6 @@
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
 using Amazon.S3;
-using Amazon.S3.Model;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json;
@@ -15,8 +14,6 @@ namespace Infrastructure.RavenDb;
 
 public static class ServiceCollectionExtensions
 {
-    
-    
     /// <summary>
     ///     Adds RavenDb as a service. It can be secured through a certificate stored in an S3 bucket or simply have a local
     ///     route configured (default and recommended for development).
@@ -129,60 +126,4 @@ public static class ServiceCollectionExtensions
         });
         return services;
     }
-
-    public static void CheckForEmptyOrNullConfigurations(this IServiceCollection services)
-    {
-        var configObjects = services.Where(x => x.ImplementationInstance is ICustomConfig).Select(x => x.ImplementationInstance);
-
-        foreach (var configObject in configObjects)
-        {
-            if (configObject is null)
-            {
-                Console.WriteLine("[INJECTION WARNING] Some custom configuration objects are null.");
-                continue;
-            }
-
-            var configProperties = configObject.GetType().GetProperties();
-            foreach (var property in configProperties)
-            {
-                var propValue = property.GetValue(configObject);
-                if (propValue is null) FindRelevantNamesAndThrowException(property, configObject);
-
-                var isString = property.PropertyType == typeof(string);
-                if (isString && string.IsNullOrWhiteSpace(propValue as string)) FindRelevantNamesAndThrowException(property, configObject);
-
-                var isArray = property.PropertyType.BaseType == typeof(Array);
-                if (!isArray) continue;
-
-                var valueAsArray = propValue as Array;
-                foreach (var element in valueAsArray!) FindEmptyValuesInArrayAndThrowException(element, property, configObject);
-            }
-        }
-    }
-
-    private static void FindEmptyValuesInArrayAndThrowException(object? arrayElement, PropertyInfo property, object configObject)
-    {
-        var objectsAndValues = arrayElement?.GetType().GetProperties()
-            .Select(x => new {PropInfo = x, PropValue = x.GetValue(arrayElement)});
-
-        if (objectsAndValues != null &&
-            objectsAndValues.Any(x => x.PropInfo.PropertyType == typeof(string) && string.IsNullOrWhiteSpace(x.PropValue as string)))
-            FindRelevantNamesAndThrowException(property, configObject);
-    }
-
-    private static void FindRelevantNamesAndThrowException(PropertyInfo property, object configObject)
-    {
-        var propName = property.Name;
-        var className = configObject.GetType().Name;
-        var errorMessage = $"[INJECTION ERROR] Property {propName} of class {className} was injected null or empty!";
-        throw new ArgumentException(errorMessage);
-    }
-
-    public static bool ShouldMetricsBeEnabled(this WebApplicationBuilder builder)
-    {
-        var metricsConfig = new MetricsConfiguration();
-        builder.Configuration.Bind(nameof(MetricsConfiguration), metricsConfig);
-        return metricsConfig.Enabled;
-    }
-
 }

@@ -18,12 +18,14 @@ public class CharacterController(ICharacterService service)
     {
         return new OkObjectResult( "Hello World");
     }
+    
     [HttpGet]
     [Route("/users/{userId}/books/{bookId}")]
     public IActionResult GetC(int userId, int bookId)
     {
         return new OkObjectResult($"The user id is {userId} and book id is {bookId}");
     }  
+    
     [HttpGet]
     [Route("/todo")]
     public IActionResult GetD()
