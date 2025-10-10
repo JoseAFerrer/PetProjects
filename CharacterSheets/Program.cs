@@ -1,4 +1,5 @@
 using System.Reflection;
+using CharacterSheets.Character;
 using CharacterSheets.Infrastructure;
 using CharacterSheets.Models;
 using Infrastructure.RavenDb;

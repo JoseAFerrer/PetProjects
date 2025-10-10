@@ -1,4 +1,4 @@
-namespace CharacterSheets.Models;
+namespace CharacterSheets.Character;
 
 public class Character
 {

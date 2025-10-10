@@ -1,7 +1,7 @@
 using CharacterSheets.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CharacterSheets.Controllers;
+namespace CharacterSheets.Character;
 
 [Controller]
 public class CharacterController(ICharacterService service)
