@@ -1,8 +1,8 @@
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using SpellingBee.Application.UseCases;
+using SpellingBee.Api.Application.UseCases;
+using SpellingBee.Api.Domain;
 
-namespace SpellingBee.Presentation;
+namespace SpellingBee.Api.Presentation;
 
 [ApiController]
 [Route("/api/v1/letters")]
@@ -10,9 +10,9 @@ public class LettersController(ILetterService letterService) : ControllerBase
 {
     [HttpGet]
     [Route("today")]
-    public ActionResult<char[]> GetLetters()
+    public ActionResult<DayLetters> GetLetters()
     {
-        var todayLetters = letterService.GetTodayLetters();
+        var todayLetters = letterService.GetLetters();
         return todayLetters;
     }
 }
