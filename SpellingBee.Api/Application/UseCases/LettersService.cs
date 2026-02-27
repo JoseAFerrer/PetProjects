@@ -15,7 +15,7 @@ public class LetterService : ILetterService
     private const int MaxIterationsWhenGenerating = 1000;
     public DayLetters GetLetters()
     {
-        var numberOfVowels = Random.Shared.Next(2, Vowels.Length);
+        var numberOfVowels = Random.Shared.Next(2, 4);
         var letters = new DayLetters();
 
         AddLetters(letters, numberOfVowels, GetVowel);
