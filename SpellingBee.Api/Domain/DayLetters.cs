@@ -4,6 +4,8 @@ namespace SpellingBee.Api.Domain;
 
 public class DayLetters : List<char>
 {
+    public char GetMainLetter() => this[0];
+    
     public override string ToString()
     {
         return string.Join(string.Empty, this);
