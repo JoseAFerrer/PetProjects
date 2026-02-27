@@ -11,6 +11,6 @@ public class LetterRepository : ILetterRepository
 {
     public async Task SaveDayLetters(DayLetters dayLetters)
     {
-        await File.WriteAllTextAsync(Constants.LetterPath, dayLetters.ToString());
+        await File.AppendAllLinesAsync(Constants.LetterPath, [dayLetters.ToString()]);
     }
 }

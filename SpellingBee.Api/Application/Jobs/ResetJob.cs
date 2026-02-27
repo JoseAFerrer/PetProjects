@@ -10,7 +10,8 @@ public class ResetJob(
     ILetterService letterService,
     IWordService wordService,
     ILetterRepository letterRepo,
-    IWordRepository wordRepository) : IJob
+    IWordRepository wordRepository,
+    ILogger<ResetJob> logger) : IJob
 {
     public Task Execute(IJobExecutionContext context)
     {
@@ -21,8 +22,9 @@ public class ResetJob(
         var todayLetters = letterService.GetLetters();
         var todayWords = wordService.GetWordsWithLetters(todayLetters);
         
+        letterRepo.SaveDayLetters(todayLetters);
         
-        
+        logger.LogInformation("Reset job executed");
         return Task.CompletedTask;
     }
 }
