@@ -2,7 +2,7 @@ namespace SpellingBee.Api.Domain;
 
 public class Constants
 {
-    public const string LetterPath = "letters";
-    public const string WordPath = "letters";
+    public const string LetterPath = "Infrastructure/Data/Letters/";
+    public const string WordPath = "Infrastructure/Data/Words/";
 
 }
