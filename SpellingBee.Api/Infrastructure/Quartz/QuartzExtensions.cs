@@ -8,11 +8,11 @@ public static class QuartzExtensions
 {
     public static void AddQuartzJobs(this IServiceCollection services, IConfiguration? configuration)
     {
-        var resetConfig = new ScheduledResetConfig();
+        var resetConfig = new ResetConfig();
 
         if (configuration is not null)
         {
-            configuration.Bind(nameof(ScheduledResetConfig), resetConfig);
+            configuration.Bind(nameof(ResetConfig), resetConfig);
             services.AddSingleton(resetConfig);
         }
 
