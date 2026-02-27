@@ -13,20 +13,14 @@ public class LetterRepository : ILetterRepository
 {
     public async Task SaveDayLetters(DayLetters dayLetters)
     {
-        var path = GetTodayPath();
+        var path = Utils.GetTodayPath();
         await File.AppendAllLinesAsync(path, [dayLetters.ToString()]);
     }
 
     public async Task<DayLetters> GetTodayLetters()
     {
-        var lines = await File.ReadAllLinesAsync(GetTodayPath());
-        return DayLetters.FromString(lines.First());
-    }
-
-    private static string GetTodayPath()
-    {
-        var todayTicks = DateTimeOffset.UtcNow.UtcDateTime.Date.Ticks + ".txt";
-        var path = Path.Combine(Constants.LetterPath, todayTicks);
-        return path;
+        var lines = await File.ReadAllLinesAsync(Utils.GetTodayPath());
+        var firstLine = lines.FirstOrDefault();
+        return firstLine is null ? [] : DayLetters.FromString(firstLine);
     }
 }

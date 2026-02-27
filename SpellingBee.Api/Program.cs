@@ -18,6 +18,7 @@ services.AddTransient<ILetterService, LetterService>();
 services.AddTransient<ILetterRepository, LetterRepository>();
 services.AddTransient<IWordRepository, WordRepository>();
 services.AddTransient<IWordService, WordService>();
+services.AddTransient<IFileRepository, FileRepository>();
 
 services.AddQuartzJobs(builder.Configuration);
 
