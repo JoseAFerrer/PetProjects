@@ -12,23 +12,29 @@ public class LetterService : ILetterService
     private static readonly char[] Consonants = ['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm','n', 'ñ', 'p','q','r','s','t','v','w','x','y','z'];
     private static readonly char[] Vowels = ['a', 'e', 'i', 'o', 'u'];
     private const int MaxSize = 7;
+    private const int MaxIterationsWhenGenerating = 1000;
     public DayLetters GetLetters()
     {
         var numberOfVowels = Random.Shared.Next(2, Vowels.Length);
-        var numberOfConsonants = MaxSize - numberOfVowels;
-
         var letters = new DayLetters();
 
-        for (var i = 0; i < numberOfVowels; i++)
-        {
-            letters.Add(GetVowel());
-        }
-
-        for (var i = 0; i < numberOfConsonants; i++)
-        {
-            letters.Add(GetConsonant());
-        }
+        AddLetters(letters, numberOfVowels, GetVowel);
+        AddLetters(letters, MaxSize, GetConsonant);
         return letters;
+    }
+    
+    private static void AddLetters(DayLetters letters, int maxLetters, Func<char> getLetter)
+    {
+        var iterator = 0;
+        while (letters.Count < maxLetters && iterator < MaxIterationsWhenGenerating)
+        {
+            var newLetter = getLetter();
+            if (!letters.Contains(newLetter))
+            {
+                letters.Add(newLetter);
+            }
+            iterator++;
+        }
     }
 
     private static char GetVowel()
