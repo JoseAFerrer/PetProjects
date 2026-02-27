@@ -1,4 +1,5 @@
-using SpellingBee.Application.UseCases;
+using SpellingBee.Api.Application.UseCases;
+using SpellingBee.Api.Infrastructure.Quartz;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,10 @@ services.AddHealthChecks();
 
 
 services.AddTransient<ILetterService, LetterService>();
+
+services.AddQuartzJobs(builder.Configuration);
+
+
 
 var app = builder.Build();
 
