@@ -4,7 +4,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CharacterSheets", "Characte
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{9088DDC6-778D-4CB0-BC90-701A18E02BDF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpellingBee", "SpellingBee\SpellingBee.csproj", "{02E83D01-7C4C-48FE-B03D-00138D2981F3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpellingBee.Api", "SpellingBee.Api\SpellingBee.Api.csproj", "{94760EE7-92B6-4597-99EB-6D101D1670D0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,9 +20,9 @@ Global
 		{9088DDC6-778D-4CB0-BC90-701A18E02BDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9088DDC6-778D-4CB0-BC90-701A18E02BDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9088DDC6-778D-4CB0-BC90-701A18E02BDF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{02E83D01-7C4C-48FE-B03D-00138D2981F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{02E83D01-7C4C-48FE-B03D-00138D2981F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{02E83D01-7C4C-48FE-B03D-00138D2981F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{02E83D01-7C4C-48FE-B03D-00138D2981F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94760EE7-92B6-4597-99EB-6D101D1670D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94760EE7-92B6-4597-99EB-6D101D1670D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94760EE7-92B6-4597-99EB-6D101D1670D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94760EE7-92B6-4597-99EB-6D101D1670D0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
