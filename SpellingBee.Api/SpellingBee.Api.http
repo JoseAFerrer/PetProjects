@@ -1,0 +1,6 @@
+@SpellingBee.Api_HostAddress = http://localhost:5173
+
+GET {{SpellingBee.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
