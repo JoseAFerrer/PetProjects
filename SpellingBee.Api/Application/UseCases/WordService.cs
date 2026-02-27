@@ -12,6 +12,7 @@ public class WordService : IWordService
 {
     public string[] GetWordsWithLetters(DayLetters dayLetters)
     {
+        return [];
         throw new NotImplementedException();
     }
 }

@@ -1,3 +1,4 @@
+using SpellingBee.Api.Application.Repository;
 using SpellingBee.Api.Application.UseCases;
 using SpellingBee.Api.Infrastructure.Quartz;
 
@@ -14,6 +15,9 @@ services.AddHealthChecks();
 
 
 services.AddTransient<ILetterService, LetterService>();
+services.AddTransient<ILetterRepository, LetterRepository>();
+services.AddTransient<IWordRepository, WordRepository>();
+services.AddTransient<IWordService, WordService>();
 
 services.AddQuartzJobs(builder.Configuration);
 
