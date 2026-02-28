@@ -12,7 +12,6 @@ public class ResetJob(
     IWordService wordService,
     ILetterRepository letterRepo,
     IWordRepository wordRepo,
-    IFileRepository fileRepository,
     ILogger<ResetJob> logger) : IJob
 {
     public async Task Execute(IJobExecutionContext context)
@@ -34,7 +33,7 @@ public class ResetJob(
     {
         var isResetNeeded = false;
         if (resetConfig.ShouldResetAlways) return true;
-        if (!fileRepository.DoesLetterFileForTodayExist()) isResetNeeded = true;
+        if (!letterRepo.DoesLetterFileForTodayExist()) isResetNeeded = true;
         return isResetNeeded;
     }
 }

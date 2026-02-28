@@ -1,4 +1,4 @@
-namespace SpellingBee.Api.Domain;
+namespace SpellingBee.Api.Infrastructure;
 
 public class Constants
 {

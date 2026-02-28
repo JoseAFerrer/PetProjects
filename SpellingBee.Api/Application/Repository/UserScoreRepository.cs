@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using SpellingBee.Api.Domain;
+using SpellingBee.Api.Infrastructure;
 
 namespace SpellingBee.Api.Application.Repository;
 

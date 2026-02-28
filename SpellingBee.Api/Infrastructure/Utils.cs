@@ -1,6 +1,4 @@
-using SpellingBee.Api.Domain;
-
-namespace SpellingBee.Api.Application.Repository;
+namespace SpellingBee.Api.Infrastructure;
 
 public static class Utils
 {
