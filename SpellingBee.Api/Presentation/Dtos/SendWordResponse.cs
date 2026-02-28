@@ -6,7 +6,8 @@ public enum WordError
 {
     NoError,
     TooShort,
-    AlreadyInList,
     HasWrongLetters,
     DoesNotContainCentralLetter,
+    AlreadyInList,
+    DoesNotExist
 }

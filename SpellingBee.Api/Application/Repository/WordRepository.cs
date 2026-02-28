@@ -6,12 +6,12 @@ namespace SpellingBee.Api.Application.Repository;
 
 public interface IWordRepository
 {
-    public Task SaveTodayWords(List<DailyWord> words);
+    public Task SaveTodayWords(DailyWords words);
 }
 
 public class WordRepository : IWordRepository
 {
-    public async Task SaveTodayWords(List<DailyWord> words)
+    public async Task SaveTodayWords(DailyWords words)
     {
         var serializedWords = JsonConvert.SerializeObject(words);
         await File.WriteAllTextAsync(Utils.GetWordPathForToday(), serializedWords);

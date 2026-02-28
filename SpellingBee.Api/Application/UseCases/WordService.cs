@@ -6,7 +6,7 @@ namespace SpellingBee.Api.Application.UseCases;
 
 public interface IWordService
 {
-    public Task<ValidateWordResult> ValidateSpelling(string word);
+    public Task<ValidateWordResult> CheckSpelling(string word);
     public string[] GetWordsWithLetters(DayLetters dayLetters);
 
 }
@@ -14,7 +14,7 @@ public interface IWordService
 public class WordService(ILetterRepository letterRepository) : IWordService
 {
     // TODO: implement fancy way of applying all rules, define rules somewhere else and invoke them by interface...
-    public async Task<ValidateWordResult> ValidateSpelling(string word)
+    public async Task<ValidateWordResult> CheckSpelling(string word)
     {
         var todayLetters = await letterRepository.GetTodayLetters();
 
@@ -27,6 +27,19 @@ public class WordService(ILetterRepository letterRepository) : IWordService
             ? new ValidateWordResult(false, error)
             : new ValidateWordResult(true, error);
     }
+    
+    public async Task<ValidateWordResult> CheckValidWord(string word, DailyWords sentWords, DailyWords dailyWords)
+    {
+        if (sentWords.WordsAndScores.ContainsKey(word))
+        {
+            return new ValidateWordResult(false, WordError.AlreadyInList);
+        }
+
+        var wordExists = dailyWords.WordsAndScores.TryGetValue(word, out var wordScore);
+        return wordExists
+            ? new ValidateWordResult(true, WordError.NoError, wordScore)
+            : new ValidateWordResult(false, WordError.DoesNotExist, wordScore);
+    }
 
 
     public string[] GetWordsWithLetters(DayLetters dayLetters)
@@ -36,4 +49,4 @@ public class WordService(ILetterRepository letterRepository) : IWordService
     }
 }
 
-public record ValidateWordResult(bool Valid, WordError WordError);
+public record ValidateWordResult(bool Valid, WordError WordError, int? Score = null);

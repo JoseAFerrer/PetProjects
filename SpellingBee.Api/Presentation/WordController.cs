@@ -12,7 +12,8 @@ public class WordController(IWordService wordService, IWordRepository wordReposi
     [HttpPost]
     public async Task<ActionResult<SendWordResponse>> SendWord([FromBody] string word)
     {
-        var spellingresult = await wordService.ValidateSpelling(word);
+        var spellingresult = await wordService.CheckSpelling(word);
+        
         return new SendWordResponse(spellingresult.Valid, spellingresult.WordError.ToString(), 0);
     }
     
@@ -20,7 +21,8 @@ public class WordController(IWordService wordService, IWordRepository wordReposi
     [Route("save")]
     public async Task<ActionResult<bool>> SaveWordsManually([FromBody] string word)
     {
-        var words = new List<DailyWord>(){new DailyWord(){Word = word}};
+        var words = new DailyWords();
+        words.WordsAndScores.Add(word, 0);
         await wordRepository.SaveTodayWords(words);
         return true;
     }
