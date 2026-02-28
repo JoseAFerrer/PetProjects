@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using Quartz;
 using SpellingBee.Api.Application.Repository;
 using SpellingBee.Api.Application.UseCases;
@@ -26,7 +27,7 @@ public class ResetJob(
         await wordRepo.SaveTodayWords(todayWords);
 
         logger.LogInformation("Reset job executed. Today's letters are: {letters}", todayLetters);
-        logger.LogInformation("Reset job executed. Today's words are: {w}", todayWords);
+        logger.LogInformation("Reset job executed. Today's words are: {w}", JsonConvert.SerializeObject(todayWords.WordsAndScores));
     }
 
     private bool IsResetNeeded()
