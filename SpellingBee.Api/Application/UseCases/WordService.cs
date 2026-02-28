@@ -28,24 +28,24 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
         if (!word.ContainsMainLetter(todayLetters)) error = WordResult.DoesNotContainCentralLetter;
         
         return error != WordResult.Success
-            ? new ValidateWordResult(false, error)
-            : new ValidateWordResult(true, error);
+            ? new ValidateWordResult(false, error, [])
+            : new ValidateWordResult(true, error, []);
     }
     
     public async Task<ValidateWordResult> CheckValidWord(string word, DailyWords foundWords, DailyWords dailyWords)
     {
         if (foundWords.WordsAndScores.ContainsKey(word))
         {
-            return new ValidateWordResult(false, WordResult.AlreadyInList);
+            return new ValidateWordResult(false, WordResult.AlreadyInList, []);
         }
-
-        var wordExists = dailyWords.WordsAndScores.TryGetValue(word, out var wordScore);
-        return wordExists
-            ? new ValidateWordResult(true, WordResult.Success, wordScore)
-            : new ValidateWordResult(false, WordResult.DoesNotExist, wordScore);
+        
+        var wordExists = dailyWords.WordsAndScores.TryGetValue(word, out var metadata);
+        
+        return wordExists && metadata is not null
+            ? new ValidateWordResult(true, WordResult.Success, [], metadata.Score)
+            : new ValidateWordResult(false, WordResult.DoesNotExist, [], 0);
     }
-
-
+    
     public async Task<DailyWords> GetWordsForLetters(DayLetters dayLetters)
     {
         var fullDictionary = await wordRepository.GetFullDictionary();
@@ -63,4 +63,4 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
     }
 }
 
-public record ValidateWordResult(bool Valid, WordResult WordResult, int? Score = null);
+public record ValidateWordResult(bool Valid, WordResult WordResult, string[] ValidWords, int? Score = null);
