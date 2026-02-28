@@ -42,9 +42,9 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
         var matchingWords = dailyWords.WordsAndScores
             .Where(x => x.Value.Unaccented == word)
             .Select(x => x.Value)
-            .ToList();
+            .ToArray();
 
-        if (matchingWords.Count < 1)
+        if (matchingWords.Length < 1)
         {
             return new ValidateWordResult(false, WordResult.DoesNotExist, [], 0);
         }
@@ -52,7 +52,7 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
         return new ValidateWordResult(
             true,
             WordResult.Success,
-            matchingWords.Select(x => x.Word).ToArray(),
+            matchingWords,
             matchingWords.Sum(x => x.Score));
     }
     
@@ -73,4 +73,4 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
     }
 }
 
-public record ValidateWordResult(bool Valid, WordResult WordResult, string[] ValidWords, int? Score = null);
+public record ValidateWordResult(bool Valid, WordResult WordResult, DailyWord[] ValidWords, int? Score = null);

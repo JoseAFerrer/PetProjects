@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using SpellingBee.Api.Application.UseCases;
 
 namespace SpellingBee.Api.Domain;
@@ -25,6 +26,8 @@ public class DailyWords
 
 public class DailyWord
 {
+    [JsonConstructor]
+    public DailyWord() { }
     public DailyWord(string word, DayLetters letters)
     {
         Word = word;

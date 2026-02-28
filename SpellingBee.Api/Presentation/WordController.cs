@@ -33,8 +33,10 @@ public class WordController(
             return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
         }
 
-        var correctWord = new DailyWord(word, dayLetters);
-        userScoreForToday.FoundWords.AddWord(correctWord);
+        foreach (var validWord in wordExistsResult.ValidWords)
+        { 
+            userScoreForToday.FoundWords.AddWord(validWord);
+        }
         await userScoreRepo.SaveUserScoreForToday(userScoreForToday);
         
         return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
