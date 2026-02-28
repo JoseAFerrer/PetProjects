@@ -2,6 +2,10 @@ namespace SpellingBee.Api.Domain;
 
 public class DailyWords
 {
+    public DailyWords()
+    {
+        
+    }
     public DailyWords(List<string> words, DayLetters letters)
     {
         foreach (var word in words)
