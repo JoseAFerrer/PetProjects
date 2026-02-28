@@ -10,7 +10,7 @@ public class ResetJob(
     ILetterService letterService,
     IWordService wordService,
     ILetterRepository letterRepo,
-    IWordRepository wordRepository,
+    IWordRepository wordRepo,
     IFileRepository fileRepository,
     ILogger<ResetJob> logger) : IJob
 {
@@ -19,13 +19,14 @@ public class ResetJob(
         var isResetNeeded = IsResetNeeded();
         if (!isResetNeeded) return;
 
-        var todayLetters = letterService.GetLetters();
-        var todayWords = wordService.GetWordsWithLetters(todayLetters);
+        var todayLetters = letterService.GetSevenLetters();
+        var todayWords = await wordService.GetWordsForLetters(todayLetters);
         
         await letterRepo.SaveDayLetters(todayLetters);
+        await wordRepo.SaveTodayWords(todayWords);
 
-        var lett = await letterRepo.GetTodayLetters();
-        logger.LogInformation("Reset job executed. Today's letters are: {letters}", lett);
+        logger.LogInformation("Reset job executed. Today's letters are: {letters}", todayLetters);
+        logger.LogInformation("Reset job executed. Today's words are: {w}", todayWords);
     }
 
     private bool IsResetNeeded()
