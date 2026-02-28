@@ -12,7 +12,7 @@ public interface IWordService
 
 public class WordService(ILetterRepository letterRepository) : IWordService
 {
-    // TODO: implement fancy way of applying all rules, define rules somewhere else, etc.
+    // TODO: implement fancy way of applying all rules, define rules somewhere else and invoke them by interface...
     public async Task<bool> ValidateWord(string word)
     {
         var validWord = true;

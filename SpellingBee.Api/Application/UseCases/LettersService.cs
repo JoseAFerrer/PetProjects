@@ -20,7 +20,8 @@ public class LetterService : ILetterService
 
         AddLetters(letters, numberOfVowels, GetVowel);
         AddLetters(letters, MaxSize, GetConsonant);
-        return letters;
+        var randomizedLetters = letters.OrderBy(_ => Random.Shared.Next()).ToList();
+        return DayLetters.FromChars(randomizedLetters);
     }
     
     private static void AddLetters(DayLetters letters, int maxLetters, Func<char> getLetter)

@@ -17,4 +17,11 @@ public class DayLetters : List<char>
         dayLetters.AddRange(letters);
         return dayLetters;
     }
+    
+    public static DayLetters FromChars(List<char> letters)
+    {
+        var dayLetters = new DayLetters();
+        dayLetters.AddRange(letters);
+        return dayLetters;
+    }
 };
