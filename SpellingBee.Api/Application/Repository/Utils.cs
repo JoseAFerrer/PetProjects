@@ -6,14 +6,14 @@ public static class Utils
 {
     public static string GetLetterPathForToday()
     {
-        var todayTicks = DateTimeOffset.UtcNow.UtcDateTime.Date.Ticks + ".txt";
+        var todayTicks = DateTimeOffset.UtcNow.UtcDateTime.Date.ToString(Constants.DateFormat) + ".txt";
         var path = Path.Combine(Constants.LetterPath, todayTicks);
         return path;
     } 
     
     public static string GetWordPathForToday()
     {
-        var todayTicks = DateTimeOffset.UtcNow.UtcDateTime.Date.Ticks + ".json";
+        var todayTicks = DateTimeOffset.UtcNow.UtcDateTime.Date.ToString(Constants.DateFormat) + ".json";
         var path = Path.Combine(Constants.WordPath, todayTicks);
         return path;
     } 
