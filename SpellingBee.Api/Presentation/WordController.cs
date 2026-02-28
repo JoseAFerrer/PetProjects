@@ -13,8 +13,14 @@ public class WordController(IWordService wordService, IWordRepository wordReposi
     public async Task<ActionResult<SendWordResponse>> SendWord([FromBody] string word)
     {
         var spellingresult = await wordService.CheckSpelling(word);
+        if (!spellingresult.Valid)
+        {
+            return new SendWordResponse(spellingresult.Valid, spellingresult.WordError.ToString(), 0);
+        }
         
-        return new SendWordResponse(spellingresult.Valid, spellingresult.WordError.ToString(), 0);
+        var existingWordResult = await wordService.CheckValidWord(word, new DailyWords(), new DailyWords());
+
+        return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordError.ToString(), existingWordResult.Score ?? 0);
     }
     
     [HttpPost]

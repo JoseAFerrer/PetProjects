@@ -7,6 +7,7 @@ namespace SpellingBee.Api.Application.UseCases;
 public interface IWordService
 {
     public Task<ValidateWordResult> CheckSpelling(string word);
+    public Task<ValidateWordResult> CheckValidWord(string word, DailyWords sentWords, DailyWords dailyWords);
     public string[] GetWordsWithLetters(DayLetters dayLetters);
 
 }
