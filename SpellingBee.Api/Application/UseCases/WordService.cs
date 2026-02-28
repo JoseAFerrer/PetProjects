@@ -20,12 +20,12 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
     {
         var todayLetters = await letterRepository.GetTodayLetters();
 
-        var error = WordError.NoError;
-        if (!word.RightLength()) error = WordError.TooShort;
-        if (!word.AllLettersAreValid(todayLetters)) error = WordError.HasWrongLetters;
-        if (!word.ContainsMainLetter(todayLetters)) error = WordError.DoesNotContainCentralLetter;
+        var error = WordResult.Success;
+        if (!word.RightLength()) error = WordResult.TooShort;
+        if (!word.AllLettersAreValid(todayLetters)) error = WordResult.HasWrongLetters;
+        if (!word.ContainsMainLetter(todayLetters)) error = WordResult.DoesNotContainCentralLetter;
         
-        return error != WordError.NoError
+        return error != WordResult.Success
             ? new ValidateWordResult(false, error)
             : new ValidateWordResult(true, error);
     }
@@ -34,13 +34,13 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
     {
         if (foundWords.WordsAndScores.ContainsKey(word))
         {
-            return new ValidateWordResult(false, WordError.AlreadyInList);
+            return new ValidateWordResult(false, WordResult.AlreadyInList);
         }
 
         var wordExists = dailyWords.WordsAndScores.TryGetValue(word, out var wordScore);
         return wordExists
-            ? new ValidateWordResult(true, WordError.NoError, wordScore)
-            : new ValidateWordResult(false, WordError.DoesNotExist, wordScore);
+            ? new ValidateWordResult(true, WordResult.Success, wordScore)
+            : new ValidateWordResult(false, WordResult.DoesNotExist, wordScore);
     }
 
 
@@ -61,4 +61,4 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
     }
 }
 
-public record ValidateWordResult(bool Valid, WordError WordError, int? Score = null);
+public record ValidateWordResult(bool Valid, WordResult WordResult, int? Score = null);

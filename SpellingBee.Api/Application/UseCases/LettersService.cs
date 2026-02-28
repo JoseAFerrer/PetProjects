@@ -34,16 +34,16 @@ public class LetterService : ILetterService
         return basicOpposites.Concat(accentedOppositeVowels).ToList();
     }
 
-    public static List<char> GetAccentedVowels(List<char> requestedVowels)
+    public static List<char> GetAccentedVowels(List<char> requestedLetters)
     {
         var accentedVowels = new List<char>();
-        foreach (var vowel in requestedVowels)
+        foreach (var letter in requestedLetters)
         {
-            if (vowel == Vowels[0]) accentedVowels.Add(AccentedVowels[0]);
-            if (vowel == Vowels[1]) accentedVowels.Add(AccentedVowels[1]);
-            if (vowel == Vowels[2]) accentedVowels.Add(AccentedVowels[2]);
-            if (vowel == Vowels[3]) accentedVowels.Add(AccentedVowels[3]);
-            if (vowel == Vowels[4]) accentedVowels.Add(AccentedVowels[4]);
+            if (letter == Vowels[0]) accentedVowels.Add(AccentedVowels[0]);
+            if (letter == Vowels[1]) accentedVowels.Add(AccentedVowels[1]);
+            if (letter == Vowels[2]) accentedVowels.Add(AccentedVowels[2]);
+            if (letter == Vowels[3]) accentedVowels.Add(AccentedVowels[3]);
+            if (letter == Vowels[4]) accentedVowels.Add(AccentedVowels[4]);
         }
         
         return accentedVowels;

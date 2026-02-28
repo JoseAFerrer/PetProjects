@@ -2,9 +2,9 @@ namespace SpellingBee.Api.Presentation;
 
 public record SendWordResponse(bool Valid, string WordError, int WordScore);
 
-public enum WordError
+public enum WordResult
 {
-    NoError,
+    Success,
     TooShort,
     HasWrongLetters,
     DoesNotContainCentralLetter,

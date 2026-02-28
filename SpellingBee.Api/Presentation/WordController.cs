@@ -16,10 +16,11 @@ public class WordController(
     [HttpPost]
     public async Task<ActionResult<SendWordResponse>> SendWord([FromBody] string word)
     {
-        var spellingresult = await wordService.CheckSpelling(word);
-        if (!spellingresult.Valid)
+        var spellingResult = await wordService.CheckSpelling(word);
+        var userScoreForToday = await userScoreRepo.GetUserScoreForToday();
+        if (!spellingResult.Valid)
         {
-            return new SendWordResponse(spellingresult.Valid, spellingresult.WordError.ToString(), 0);
+            return spellingResult.ToReponse(userScoreForToday.FoundWords);
         }
 
         var dayLetters = await letterRepo.GetTodayLetters();
@@ -29,14 +30,14 @@ public class WordController(
         var existingWordResult = await wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
         if (!existingWordResult.Valid)
         {
-            return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordError.ToString(), 0);
+            return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordResult.ToString(), 0);
         }
 
-        var dWord = new DailyWord(word, dayLetters);
-        userScoreForToday.FoundWords.AddWord(dWord);
+        var correctWord = new DailyWord(word, dayLetters);
+        userScoreForToday.FoundWords.AddWord(correctWord);
         await userScoreRepo.SaveUserScoreForToday(userScoreForToday);
         
-        return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordError.ToString(), existingWordResult.Score ?? 0);
+        return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordResult.ToString(), existingWordResult.Score ?? 0);
     }
     
     [HttpPost]
