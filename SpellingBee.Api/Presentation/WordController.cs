@@ -20,7 +20,7 @@ public class WordController(IWordService wordService, IWordRepository wordRepo, 
 
         var dayLetters = await letterRepo.GetTodayLetters();
         var dayWords = await wordRepo.GetTodayWords();
-        var existingWordResult = await wordService.CheckValidWord(word, new DailyWords([word], dayLetters), dayWords);
+        var existingWordResult = await wordService.CheckValidWord(word, new DailyWords([], dayLetters), dayWords);
 
         return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordError.ToString(), existingWordResult.Score ?? 0);
     }
