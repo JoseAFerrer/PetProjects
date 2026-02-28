@@ -10,9 +10,10 @@ namespace SpellingBee.Api.Presentation;
 public class WordController(IWordService wordService, IWordRepository wordRepository) : ControllerBase
 {
     [HttpPost]
-    public async Task<ActionResult<bool>> SendWord([FromBody] string word)
+    public async Task<ActionResult<SendWordResponse>> SendWord([FromBody] string word)
     {
-        return await wordService.ValidateWord(word);
+        var spellingresult = await wordService.ValidateSpelling(word);
+        return new SendWordResponse(spellingresult.Valid, spellingresult.WordError.ToString(), 0);
     }
     
     [HttpPost]

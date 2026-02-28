@@ -1,11 +1,12 @@
 using SpellingBee.Api.Application.Repository;
 using SpellingBee.Api.Domain;
+using SpellingBee.Api.Presentation;
 
 namespace SpellingBee.Api.Application.UseCases;
 
 public interface IWordService
 {
-    public Task<bool> ValidateWord(string word);
+    public Task<ValidateWordResult> ValidateSpelling(string word);
     public string[] GetWordsWithLetters(DayLetters dayLetters);
 
 }
@@ -13,16 +14,18 @@ public interface IWordService
 public class WordService(ILetterRepository letterRepository) : IWordService
 {
     // TODO: implement fancy way of applying all rules, define rules somewhere else and invoke them by interface...
-    public async Task<bool> ValidateWord(string word)
+    public async Task<ValidateWordResult> ValidateSpelling(string word)
     {
-        var validWord = true;
         var todayLetters = await letterRepository.GetTodayLetters();
 
-        if (!word.RightLength()) return false;
-        if (!word.AllLettersAreValid(todayLetters)) return false;
-        if (!word.ContainsMainLetter(todayLetters)) return false;
+        var error = WordError.NoError;
+        if (!word.RightLength()) error = WordError.TooShort;
+        if (!word.AllLettersAreValid(todayLetters)) error = WordError.HasWrongLetters;
+        if (!word.ContainsMainLetter(todayLetters)) error = WordError.DoesNotContainCentralLetter;
         
-        return validWord;
+        return error != WordError.NoError
+            ? new ValidateWordResult(false, error)
+            : new ValidateWordResult(true, error);
     }
 
 
@@ -32,3 +35,5 @@ public class WordService(ILetterRepository letterRepository) : IWordService
         throw new NotImplementedException();
     }
 }
+
+public record ValidateWordResult(bool Valid, WordError WordError);

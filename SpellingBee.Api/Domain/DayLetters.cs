@@ -4,7 +4,7 @@ namespace SpellingBee.Api.Domain;
 
 public class DayLetters : List<char>
 {
-    public char GetMainLetter() => this[0];
+    public char GetCentralLetter() => this[0];
     
     public override string ToString()
     {

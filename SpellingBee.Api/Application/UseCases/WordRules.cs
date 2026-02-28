@@ -13,6 +13,6 @@ public static class WordRules
     
     public static bool ContainsMainLetter(this string word, DayLetters todayLetters)
     {
-        return word.Contains(todayLetters.GetMainLetter());
+        return word.Contains(todayLetters.GetCentralLetter());
     }
 }
