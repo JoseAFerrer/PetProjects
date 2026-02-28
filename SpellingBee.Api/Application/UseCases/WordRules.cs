@@ -8,7 +8,8 @@ public static class WordRules
     
     public static bool AllLettersAreValid(this string word, DayLetters todayLetters)
     {
-        return word.All(todayLetters.Contains);
+        var validLetters = todayLetters.Concat(LetterService.GetAccentedVowels(todayLetters));
+        return word.All(validLetters.Contains);
     }
     
     public static bool ContainsMainLetter(this string word, DayLetters todayLetters)
