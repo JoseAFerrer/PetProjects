@@ -1,3 +1,4 @@
+using System.Buffers;
 using SpellingBee.Api.Application.Repository;
 using SpellingBee.Api.Domain;
 using SpellingBee.Api.Presentation;
@@ -8,11 +9,11 @@ public interface IWordService
 {
     public Task<ValidateWordResult> CheckSpelling(string word);
     public Task<ValidateWordResult> CheckValidWord(string word, DailyWords sentWords, DailyWords dailyWords);
-    public string[] GetWordsWithLetters(DayLetters dayLetters);
+    public Task<DailyWords> GetWordsForLetters(DayLetters dayLetters);
 
 }
 
-public class WordService(ILetterRepository letterRepository) : IWordService
+public class WordService(ILetterService letterService, ILetterRepository letterRepository, IWordRepository wordRepository) : IWordService
 {
     // TODO: implement fancy way of applying all rules, define rules somewhere else and invoke them by interface...
     public async Task<ValidateWordResult> CheckSpelling(string word)
@@ -43,10 +44,19 @@ public class WordService(ILetterRepository letterRepository) : IWordService
     }
 
 
-    public string[] GetWordsWithLetters(DayLetters dayLetters)
+    public async Task<DailyWords> GetWordsForLetters(DayLetters dayLetters)
     {
-        return [];
-        throw new NotImplementedException();
+        var fullDictionary = await wordRepository.GetFullDictionary();
+
+        var oppositeLetters = letterService.GetOppositeLetters(dayLetters).ToArray();
+
+        var reducedDictionary = fullDictionary
+            .Where(x => 
+                x.Length >= Constants.MinWordLength &&
+                x.IndexOfAny(oppositeLetters) < 0
+            ).ToList();
+        
+        return new DailyWords(reducedDictionary, dayLetters);
     }
 }
 

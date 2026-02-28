@@ -4,7 +4,8 @@ namespace SpellingBee.Api.Application.UseCases;
 
 public interface ILetterService
 {
-    public DayLetters GetLetters();
+    public DayLetters GetSevenLetters();
+    public List<char> GetOppositeLetters(DayLetters letters);
 }
 
 public class LetterService : ILetterService
@@ -13,7 +14,7 @@ public class LetterService : ILetterService
     private static readonly char[] Vowels = ['a', 'e', 'i', 'o', 'u'];
     private const int MaxSize = 7;
     private const int MaxIterationsWhenGenerating = 1000;
-    public DayLetters GetLetters()
+    public DayLetters GetSevenLetters()
     {
         var numberOfVowels = Random.Shared.Next(2, 4);
         var letters = new DayLetters();
@@ -22,6 +23,11 @@ public class LetterService : ILetterService
         AddLetters(letters, MaxSize, GetConsonant);
         var randomizedLetters = letters.OrderBy(_ => Random.Shared.Next()).ToList();
         return DayLetters.FromChars(randomizedLetters);
+    }
+
+    public List<char> GetOppositeLetters(DayLetters letters)
+    {
+        return Consonants.Except(letters).Concat(Vowels.Except(letters)).ToList();
     }
     
     private static void AddLetters(DayLetters letters, int maxLetters, Func<char> getLetter)

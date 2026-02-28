@@ -9,4 +9,5 @@ public class Constants
         public const string Dictionary = "Infrastructure/Data/wordsLight.txt";
     }
     public const string DateFormat = "yyyy-MM-dd";
+    public const int MinWordLength = 4;
 }
