@@ -1,6 +1,6 @@
-namespace SpellingBee.Api.Presentation;
+namespace SpellingBee.Api.Presentation.Dtos;
 
-public record SendWordResponse(bool Valid, string WordError, int WordScore);
+public record SendWordResponse(bool Valid, string WordError, int WordScore, string[] FoundWords);
 
 public enum WordResult
 {

@@ -2,6 +2,7 @@ using System.Buffers;
 using SpellingBee.Api.Application.Repository;
 using SpellingBee.Api.Domain;
 using SpellingBee.Api.Presentation;
+using SpellingBee.Api.Presentation.Dtos;
 
 namespace SpellingBee.Api.Application.UseCases;
 

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using SpellingBee.Api.Application.Repository;
 using SpellingBee.Api.Application.UseCases;
 using SpellingBee.Api.Domain;
+using SpellingBee.Api.Presentation.Dtos;
 
 namespace SpellingBee.Api.Presentation;
 
@@ -25,19 +26,18 @@ public class WordController(
 
         var dayLetters = await letterRepo.GetTodayLetters();
         var dayWords = await wordRepo.GetTodayWords();
-        var userScoreForToday = await userScoreRepo.GetUserScoreForToday();
         
-        var existingWordResult = await wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
-        if (!existingWordResult.Valid)
+        var wordExistsResult = await wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
+        if (!wordExistsResult.Valid)
         {
-            return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordResult.ToString(), 0);
+            return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
         }
 
         var correctWord = new DailyWord(word, dayLetters);
         userScoreForToday.FoundWords.AddWord(correctWord);
         await userScoreRepo.SaveUserScoreForToday(userScoreForToday);
         
-        return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordResult.ToString(), existingWordResult.Score ?? 0);
+        return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
     }
     
     [HttpPost]
