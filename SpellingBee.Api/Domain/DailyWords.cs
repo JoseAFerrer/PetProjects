@@ -1,3 +1,5 @@
+using SpellingBee.Api.Application.UseCases;
+
 namespace SpellingBee.Api.Domain;
 
 public class DailyWords
@@ -14,6 +16,8 @@ public class DailyWords
             dWord.SetScore(letters);
             AddWord(dWord);
         }
+
+        SetUnaccentedWords();
     }
 
     public void AddWord(DailyWord dWord)
@@ -22,6 +26,23 @@ public class DailyWords
     }
 
     public Dictionary<string, int> WordsAndScores { get; set; } = [];
+    public Dictionary<string, string> Unaccented { get; set; } = [];
+
+    private void SetUnaccentedWords()
+    {
+        var mainWords = WordsAndScores.Keys.ToHashSet();
+        var withoutAccents = mainWords
+            .Where(x => x.ContainsAny(LetterService.AccentedVowels))
+            .Select(x => (x
+                .Replace(LetterService.AccentedVowels[0], LetterService.Vowels[0])
+                .Replace(LetterService.AccentedVowels[1], LetterService.Vowels[1])
+                .Replace(LetterService.AccentedVowels[2], LetterService.Vowels[2])
+                .Replace(LetterService.AccentedVowels[3], LetterService.Vowels[3])
+                .Replace(LetterService.AccentedVowels[4], LetterService.Vowels[4]), x)
+        );
+        
+        Unaccented = withoutAccents.ToDictionary();
+    }
 }
 
 public class DailyWord

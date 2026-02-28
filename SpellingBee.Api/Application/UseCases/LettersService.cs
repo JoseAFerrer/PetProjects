@@ -11,8 +11,8 @@ public interface ILetterService
 public class LetterService : ILetterService
     {
     private static readonly char[] Consonants = ['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm','n', 'ñ', 'p','q','r','s','t','v','w','x','y','z'];
-    private static readonly char[] Vowels = ['a', 'e', 'i', 'o', 'u'];
-    private static readonly char[] AccentedVowels = ['á', 'é', 'í', 'ó', 'ú'];
+    public static readonly char[] Vowels = ['a', 'e', 'i', 'o', 'u'];
+    public static readonly char[] AccentedVowels = ['á', 'é', 'í', 'ó', 'ú'];
     private const int MaxSize = 7;
     private const int MaxIterationsWhenGenerating = 1000;
     public DayLetters GetSevenLetters()
