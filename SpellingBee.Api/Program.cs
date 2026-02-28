@@ -14,11 +14,12 @@ services.AddControllers();
 services.AddHealthChecks();
 
 
+services.AddTransient<IFileRepository, FileRepository>();
 services.AddTransient<ILetterService, LetterService>();
 services.AddTransient<ILetterRepository, LetterRepository>();
-services.AddTransient<IWordRepository, WordRepository>();
 services.AddTransient<IWordService, WordService>();
-services.AddTransient<IFileRepository, FileRepository>();
+services.AddTransient<IWordRepository, WordRepository>();
+services.AddTransient<IUserScoreRepository, UserScoreRepository>();
 
 services.AddQuartzJobs(builder.Configuration);
 

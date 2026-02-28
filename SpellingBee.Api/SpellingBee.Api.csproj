@@ -14,6 +14,7 @@
 
     <ItemGroup>
       <Folder Include="Infrastructure\Data\Letters\" />
+      <Folder Include="Infrastructure\Data\User\" />
       <Folder Include="Infrastructure\Data\Words\" />
     </ItemGroup>
 
