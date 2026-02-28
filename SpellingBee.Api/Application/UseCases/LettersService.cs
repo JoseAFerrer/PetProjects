@@ -12,6 +12,7 @@ public class LetterService : ILetterService
     {
     private static readonly char[] Consonants = ['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm','n', 'ñ', 'p','q','r','s','t','v','w','x','y','z'];
     private static readonly char[] Vowels = ['a', 'e', 'i', 'o', 'u'];
+    private static readonly char[] AccentedVowels = ['á', 'é', 'í', 'ó', 'ú'];
     private const int MaxSize = 7;
     private const int MaxIterationsWhenGenerating = 1000;
     public DayLetters GetSevenLetters()
@@ -27,7 +28,25 @@ public class LetterService : ILetterService
 
     public List<char> GetOppositeLetters(DayLetters letters)
     {
-        return Consonants.Except(letters).Concat(Vowels.Except(letters)).ToList();
+        var oppositeVowels = Vowels.Except(letters).ToList();
+        var basicOpposites = Consonants.Except(letters).Concat(oppositeVowels);
+        var accentedOppositeVowels = GetAccentedVowels(oppositeVowels); 
+        return basicOpposites.Concat(accentedOppositeVowels).ToList();
+    }
+
+    public static List<char> GetAccentedVowels(List<char> requestedVowels)
+    {
+        var accentedVowels = new List<char>();
+        foreach (var vowel in requestedVowels)
+        {
+            if (vowel == Vowels[0]) accentedVowels.Add(AccentedVowels[0]);
+            if (vowel == Vowels[1]) accentedVowels.Add(AccentedVowels[1]);
+            if (vowel == Vowels[2]) accentedVowels.Add(AccentedVowels[2]);
+            if (vowel == Vowels[3]) accentedVowels.Add(AccentedVowels[3]);
+            if (vowel == Vowels[4]) accentedVowels.Add(AccentedVowels[4]);
+        }
+        
+        return accentedVowels;
     }
     
     private static void AddLetters(DayLetters letters, int maxLetters, Func<char> getLetter)
