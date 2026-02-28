@@ -7,7 +7,11 @@ namespace SpellingBee.Api.Presentation;
 
 [ApiController]
 [Route("/api/v1/words")]
-public class WordController(IWordService wordService, IWordRepository wordRepo, ILetterRepository letterRepo) : ControllerBase
+public class WordController(
+    IWordService wordService,
+    IWordRepository wordRepo,
+    ILetterRepository letterRepo,
+    IUserScoreRepository userScoreRepo) : ControllerBase
 {
     [HttpPost]
     public async Task<ActionResult<SendWordResponse>> SendWord([FromBody] string word)
@@ -20,8 +24,18 @@ public class WordController(IWordService wordService, IWordRepository wordRepo, 
 
         var dayLetters = await letterRepo.GetTodayLetters();
         var dayWords = await wordRepo.GetTodayWords();
-        var existingWordResult = await wordService.CheckValidWord(word, new DailyWords([], dayLetters), dayWords);
+        var userScoreForToday = await userScoreRepo.GetUserScoreForToday();
+        
+        var existingWordResult = await wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
+        if (!existingWordResult.Valid)
+        {
+            return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordError.ToString(), 0);
+        }
 
+        var dWord = new DailyWord(word, dayLetters);
+        userScoreForToday.FoundWords.AddWord(dWord);
+        await userScoreRepo.SaveUserScoreForToday(userScoreForToday);
+        
         return new SendWordResponse(existingWordResult.Valid, existingWordResult.WordError.ToString(), existingWordResult.Score ?? 0);
     }
     
