@@ -24,7 +24,6 @@ public class WordController(
             return spellingResult.ToReponse(userScoreForToday.FoundWords);
         }
 
-        var dayLetters = await letterRepo.GetTodayLetters();
         var dayWords = await wordRepo.GetTodayWords();
         
         var wordExistsResult = await wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);

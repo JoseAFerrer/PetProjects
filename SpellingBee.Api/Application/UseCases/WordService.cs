@@ -34,7 +34,7 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
     
     public async Task<ValidateWordResult> CheckValidWord(string word, DailyWords foundWords, DailyWords dailyWords)
     {
-        if (foundWords.WordsAndScores.ContainsKey(word))
+        if (foundWords.WordsAndScores.ContainsKey(word) || foundWords.WordsAndScores.Any(x => x.Value.Unaccented == word))
         {
             return new ValidateWordResult(false, WordResult.AlreadyInList, []);
         }
