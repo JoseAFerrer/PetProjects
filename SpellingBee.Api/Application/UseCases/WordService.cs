@@ -53,6 +53,7 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
         var reducedDictionary = fullDictionary
             .Where(x => 
                 x.Length >= Constants.MinWordLength &&
+                x.ContainsMainLetter(dayLetters) &&
                 x.ToLower().IndexOfAny(oppositeLetters) < 0
             ).ToList();
         
