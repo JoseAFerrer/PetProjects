@@ -9,6 +9,6 @@ public class FileRepository : IFileRepository
 {
     public bool DoesFileForTodayExist()
     {
-        return File.Exists(Utils.GetTodayPath());
+        return File.Exists(Utils.GetLetterPathForToday());
     }
 }
