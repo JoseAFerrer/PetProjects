@@ -21,10 +21,9 @@ public class WordRepository : IWordRepository
 
     public async Task<DailyWords> GetTodayWords()
     {
-        var path = Utils.GetWordPathForToday();
-        var text = await File.ReadAllTextAsync(path);
+        var text = await File.ReadAllTextAsync(Utils.GetWordPathForToday());
         var todayWords = JsonConvert.DeserializeObject<DailyWords>(text);
-        return todayWords;
+        return todayWords ?? new DailyWords();
     }
 
     public async Task SaveTodayWords(DailyWords words)

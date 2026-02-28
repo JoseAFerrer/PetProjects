@@ -33,7 +33,7 @@ public class ResetJob(
     {
         var isResetNeeded = false;
         if (resetConfig.ShouldResetAlways) return true;
-        if (!fileRepository.DoesFileForTodayExist()) isResetNeeded = true;
+        if (!fileRepository.DoesLetterFileForTodayExist()) isResetNeeded = true;
         return isResetNeeded;
     }
 }
