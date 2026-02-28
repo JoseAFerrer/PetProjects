@@ -10,7 +10,7 @@ namespace SpellingBee.Api.Application.UseCases;
 public interface IWordService
 {
     public Task<ValidateWordResult> CheckSpelling(string word);
-    public Task<ValidateWordResult> CheckValidWord(string word, DailyWords foundWords, DailyWords dailyWords);
+    public ValidateWordResult CheckValidWord(string word, DailyWords foundWords, DailyWords dailyWords);
     public Task<DailyWords> GetWordsForLetters(DayLetters dayLetters);
 
 }
@@ -32,7 +32,7 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
             : new ValidateWordResult(true, error, []);
     }
     
-    public async Task<ValidateWordResult> CheckValidWord(string word, DailyWords foundWords, DailyWords dailyWords)
+    public ValidateWordResult CheckValidWord(string word, DailyWords foundWords, DailyWords dailyWords)
     {
         if (foundWords.WordsAndScores.ContainsKey(word) || foundWords.WordsAndScores.Any(x => x.Value.Unaccented == word))
         {

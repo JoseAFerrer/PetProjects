@@ -26,7 +26,7 @@ public class WordController(
 
         var dayWords = await wordRepo.GetTodayWords();
         
-        var wordExistsResult = await wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
+        var wordExistsResult = wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
         if (!wordExistsResult.Valid)
         {
             return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
