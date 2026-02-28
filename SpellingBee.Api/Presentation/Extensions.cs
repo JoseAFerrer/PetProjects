@@ -6,12 +6,12 @@ namespace SpellingBee.Api.Presentation;
 
 public static class Extensions
 {
-    public static SendWordResponse ToReponse(this ValidateWordResult validateWordResult, DailyWords foundWords)
+    public static SendWordResponse ToReponse(this ValidateWordResult validateWordResult, Scores scores, DailyWords foundWords)
     {
         return new SendWordResponse(
             validateWordResult.Valid,
             validateWordResult.WordResult.ToString(),
-            validateWordResult.Score ?? 0,
+            scores,
             foundWords.WordsAndScores.Keys.ToArray());
     }
 }

@@ -17,19 +17,20 @@ public class WordController(
     [HttpPost]
     public async Task<ActionResult<SendWordResponse>> SendWord([FromBody] string word)
     {
+        var dayWords = await wordRepo.GetTodayWords();
         var spellingResult = await wordService.CheckSpelling(word);
         var userScoreForToday = await userScoreRepo.GetUserScoreForToday();
+        var emptyScores = new Scores(dayWords.TotalScore, userScoreForToday.CurrentScore);
+        
         if (!spellingResult.Valid)
         {
-            return spellingResult.ToReponse(userScoreForToday.FoundWords);
+            return spellingResult.ToReponse(emptyScores, userScoreForToday.FoundWords);
         }
-
-        var dayWords = await wordRepo.GetTodayWords();
         
         var wordExistsResult = wordService.CheckValidWord(word, userScoreForToday.FoundWords, dayWords);
-        if (!wordExistsResult.Valid)
+        if (!wordExistsResult.Valid || wordExistsResult.Score is null)
         {
-            return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
+            return wordExistsResult.ToReponse(emptyScores, userScoreForToday.FoundWords);
         }
 
         foreach (var validWord in wordExistsResult.ValidWords)
@@ -37,8 +38,9 @@ public class WordController(
             userScoreForToday.FoundWords.AddWord(validWord);
         }
         await userScoreRepo.SaveUserScoreForToday(userScoreForToday);
+        var scores = new Scores((int)wordExistsResult.Score, dayWords.TotalScore, userScoreForToday.CurrentScore);
         
-        return wordExistsResult.ToReponse(userScoreForToday.FoundWords);
+        return wordExistsResult.ToReponse(scores, userScoreForToday.FoundWords);
     }
     
     [HttpPost]
