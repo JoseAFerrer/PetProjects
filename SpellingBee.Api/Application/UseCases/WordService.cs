@@ -38,12 +38,22 @@ public class WordService(ILetterService letterService, ILetterRepository letterR
         {
             return new ValidateWordResult(false, WordResult.AlreadyInList, []);
         }
+
+        var matchingWords = dailyWords.WordsAndScores
+            .Where(x => x.Value.Unaccented == word)
+            .Select(x => x.Value)
+            .ToList();
+
+        if (matchingWords.Count < 1)
+        {
+            return new ValidateWordResult(false, WordResult.DoesNotExist, [], 0);
+        }
         
-        var wordExists = dailyWords.WordsAndScores.TryGetValue(word, out var metadata);
-        
-        return wordExists && metadata is not null
-            ? new ValidateWordResult(true, WordResult.Success, [], metadata.Score)
-            : new ValidateWordResult(false, WordResult.DoesNotExist, [], 0);
+        return new ValidateWordResult(
+            true,
+            WordResult.Success,
+            matchingWords.Select(x => x.Word).ToArray(),
+            matchingWords.Sum(x => x.Score));
     }
     
     public async Task<DailyWords> GetWordsForLetters(DayLetters dayLetters)
