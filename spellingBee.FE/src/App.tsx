@@ -1,20 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useEffect, useState } from 'react'
 import './App.css'
-import Hexagon from 'react-hexagon'
+import './components/comb/hexagon.css'
+import Comb from './components/comb/comb'
 
 
 function App() {
   const [writtenWord, setWrittenWord] = useState("")
-    
+  
+
+  function AddLetter(x:string){
+    const written = writtenWord+x;
+    setWrittenWord(written);
+  }
+
+
   return (
     <>
       <div>
-          <Hexagon     style={{stroke: '#42873f'}}
-          ></Hexagon>
+        <Comb word='norbert' addLetter={AddLetter} />
           <div className="container">
-              <button className="hex pos0" onClick={() => setWrittenWord((writtenWord) => writtenWord + "A")}>
+              <button className="hex pos0" onClick={() => AddLetter("A")}>
                   letter 1
               </button>
               <button className="hex pos1" onClick={() => setWrittenWord((writtenWord) => writtenWord + "b")}>
@@ -37,18 +42,11 @@ function App() {
               </button>
           </div>
       </div>
-      <h1>Vite + React</h1>
       <div className="card">
           <button onClick={() => setWrittenWord((writtenWord) => writtenWord + "Ab")}>
               written word is {writtenWord}
           </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
