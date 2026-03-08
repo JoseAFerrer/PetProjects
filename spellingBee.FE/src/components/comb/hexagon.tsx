@@ -1,15 +1,16 @@
 
 interface HexagonProps{
+    className: string
     letter: string
-    addLetter: (x:string) => void
+    addLetter: () => void
 }
 
 
 function Hexagon (props: HexagonProps){
     return (
         <button
-        className="hex pos1" 
-        onClick={() => props.addLetter(props.letter)}>
+        className={props.className} 
+        onClick={() => props.addLetter()}>
         {props.letter}
     </button>
     )

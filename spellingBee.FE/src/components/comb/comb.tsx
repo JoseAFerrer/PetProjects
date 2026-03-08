@@ -7,10 +7,19 @@ interface CombProps {
 
 
 function Comb ( props: CombProps){
-    var letters = props.word.split('')
+    const letters = props.word.split('')
 
     return <div>
-        <Hexagon letter={letters[0]} addLetter={props.addLetter} ></Hexagon>
+        <Hexagon 
+            className="hex pos1"
+            letter={letters[0]} 
+            addLetter={() => props.addLetter(letters[0])} >
+        </Hexagon>
+        <Hexagon 
+            className="hex pos4"
+            letter={letters[1]} 
+            addLetter={() => props.addLetter(letters[1])} >
+        </Hexagon>
         {/* <Hexagon letter={props.word} ></Hexagon>
         <Hexagon letter={props.word} ></Hexagon>
         <Hexagon letter={props.word} ></Hexagon>

@@ -15,14 +15,14 @@
 .hex {
   display: inline-block;
   filter: url('#goo');
-  color: darkBlue;
+  color: rgb(246, 192, 13);
   width: 35%;
   position: absolute;
 }
 
 .hex::before {
   content: "";
-  display: block;
+  display: flex;
   background: currentColor;
   padding-top: 86.6%;
   /* 100%*cos(30) */
